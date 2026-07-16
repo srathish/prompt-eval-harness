@@ -1,0 +1,14 @@
+{
+  "dataset": "examples/dataset.jsonl",
+  "target": {
+    "type": "python",
+    "ref": "examples.targets:solve"
+  },
+  "scorers": [
+    {"name": "numeric_tolerance", "tags": ["math"], "params": {"tolerance": 0.001}},
+    {"name": "exact_match", "tags": ["extraction"]},
+    {"name": "contains", "tags": ["extraction"]},
+    {"name": "regex_match", "tags": ["format"]},
+    {"name": "llm_judge", "tags": ["reasoning"], "params": {"max_score": 5}}
+  ]
+}

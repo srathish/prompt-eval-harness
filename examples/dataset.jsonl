@@ -1,0 +1,12 @@
+{"id": "math-1", "input": "What is 6 * 7?", "expected": "42", "tags": ["math"]}
+{"id": "math-2", "input": "What is 12 + 30?", "expected": "42", "tags": ["math"]}
+{"id": "math-3", "input": "Compute 100 / 4.", "expected": "25", "tags": ["math"]}
+{"id": "math-4", "input": "What is 15 - 9?", "expected": "6", "tags": ["math"]}
+{"id": "extract-1", "input": "Extract the email from: Contact us at sales@acme.io for details.", "expected": "sales@acme.io", "tags": ["extraction"]}
+{"id": "extract-2", "input": "Extract the year from: The treaty was signed in 1848.", "expected": "1848", "tags": ["extraction"]}
+{"id": "extract-3", "input": "Extract the capitalized name from: please call Alice tomorrow.", "expected": "Alice", "tags": ["extraction"]}
+{"id": "format-1", "input": "Format the phone digits 5551234567 as a US phone number.", "expected": "^\\(\\d{3}\\) \\d{3}-\\d{4}$", "tags": ["format"]}
+{"id": "format-2", "input": "Produce a slug for 'Hello World Example'.", "expected": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "tags": ["format"]}
+{"id": "reason-1", "input": "Why does ice float on water?", "expected": "Ice is less dense than liquid water because its crystal structure spaces molecules farther apart.", "tags": ["reasoning"]}
+{"id": "reason-2", "input": "Explain in one sentence why the sky appears blue.", "expected": "Sunlight scatters off air molecules and shorter blue wavelengths scatter more (Rayleigh scattering).", "tags": ["reasoning"]}
+{"id": "reason-3", "input": "What is the main benefit of unit tests?", "expected": "They catch regressions early by automatically verifying small pieces of behavior.", "tags": ["reasoning"]}

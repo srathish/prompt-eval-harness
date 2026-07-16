@@ -1,0 +1,4 @@
+# Runtime dependency for live (non-mock) runs against the Anthropic API.
+# The harness and its full test suite run with the standard library alone;
+# this is only needed when you drop the --mock flag.
+anthropic>=0.40

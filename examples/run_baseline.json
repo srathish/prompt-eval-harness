@@ -1,0 +1,262 @@
+{
+  "run_id": "run-baseline",
+  "created_at": "2026-07-15T09:00:00+00:00",
+  "target": "examples.targets:solve",
+  "model": "mock",
+  "summary": {
+    "n_cases": 12,
+    "mean_score": 0.9375,
+    "mean_latency_ms": 0.105,
+    "by_tag": {
+      "extraction": {
+        "n": 3,
+        "mean_score": 1.0
+      },
+      "format": {
+        "n": 2,
+        "mean_score": 1.0
+      },
+      "math": {
+        "n": 4,
+        "mean_score": 1.0
+      },
+      "reasoning": {
+        "n": 3,
+        "mean_score": 0.75
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "math-1",
+      "tags": [
+        "math"
+      ],
+      "input": "What is 6 * 7?",
+      "expected": "42",
+      "actual": "42",
+      "latency_ms": 0.05,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "numeric_tolerance",
+          "score": 1.0,
+          "detail": "|42 - 42| = 0 (tolerance 0.001)"
+        }
+      ]
+    },
+    {
+      "id": "math-2",
+      "tags": [
+        "math"
+      ],
+      "input": "What is 12 + 30?",
+      "expected": "42",
+      "actual": "42",
+      "latency_ms": 0.06,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "numeric_tolerance",
+          "score": 1.0,
+          "detail": "|42 - 42| = 0 (tolerance 0.001)"
+        }
+      ]
+    },
+    {
+      "id": "math-3",
+      "tags": [
+        "math"
+      ],
+      "input": "Compute 100 / 4.",
+      "expected": "25",
+      "actual": "25",
+      "latency_ms": 0.07,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "numeric_tolerance",
+          "score": 1.0,
+          "detail": "|25 - 25| = 0 (tolerance 0.001)"
+        }
+      ]
+    },
+    {
+      "id": "math-4",
+      "tags": [
+        "math"
+      ],
+      "input": "What is 15 - 9?",
+      "expected": "6",
+      "actual": "6",
+      "latency_ms": 0.08,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "numeric_tolerance",
+          "score": 1.0,
+          "detail": "|6 - 6| = 0 (tolerance 0.001)"
+        }
+      ]
+    },
+    {
+      "id": "extract-1",
+      "tags": [
+        "extraction"
+      ],
+      "input": "Extract the email from: Contact us at sales@acme.io for details.",
+      "expected": "sales@acme.io",
+      "actual": "sales@acme.io",
+      "latency_ms": 0.09,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "score": 1.0,
+          "detail": "exact match"
+        },
+        {
+          "scorer": "contains",
+          "score": 1.0,
+          "detail": "found 'sales@acme.io'"
+        }
+      ]
+    },
+    {
+      "id": "extract-2",
+      "tags": [
+        "extraction"
+      ],
+      "input": "Extract the year from: The treaty was signed in 1848.",
+      "expected": "1848",
+      "actual": "1848",
+      "latency_ms": 0.1,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "score": 1.0,
+          "detail": "exact match"
+        },
+        {
+          "scorer": "contains",
+          "score": 1.0,
+          "detail": "found '1848'"
+        }
+      ]
+    },
+    {
+      "id": "extract-3",
+      "tags": [
+        "extraction"
+      ],
+      "input": "Extract the capitalized name from: please call Alice tomorrow.",
+      "expected": "Alice",
+      "actual": "Alice",
+      "latency_ms": 0.11,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "score": 1.0,
+          "detail": "exact match"
+        },
+        {
+          "scorer": "contains",
+          "score": 1.0,
+          "detail": "found 'Alice'"
+        }
+      ]
+    },
+    {
+      "id": "format-1",
+      "tags": [
+        "format"
+      ],
+      "input": "Format the phone digits 5551234567 as a US phone number.",
+      "expected": "^\\(\\d{3}\\) \\d{3}-\\d{4}$",
+      "actual": "(555) 123-4567",
+      "latency_ms": 0.12,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "detail": "matched '^\\\\(\\\\d{3}\\\\) \\\\d{3}-\\\\d{4}$' at index 0"
+        }
+      ]
+    },
+    {
+      "id": "format-2",
+      "tags": [
+        "format"
+      ],
+      "input": "Produce a slug for 'Hello World Example'.",
+      "expected": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "actual": "hello-world-example",
+      "latency_ms": 0.13,
+      "mean_score": 1.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "detail": "matched '^[a-z0-9]+(?:-[a-z0-9]+)*$' at index 0"
+        }
+      ]
+    },
+    {
+      "id": "reason-1",
+      "tags": [
+        "reasoning"
+      ],
+      "input": "Why does ice float on water?",
+      "expected": "Ice is less dense than liquid water because its crystal structure spaces molecules farther apart.",
+      "actual": "Ice floats because it is less dense than liquid water; its crystal lattice holds the molecules farther apart.",
+      "latency_ms": 0.14,
+      "mean_score": 0.75,
+      "scores": [
+        {
+          "scorer": "llm_judge",
+          "score": 0.75,
+          "detail": "score 4/5: Mock judge response (offline)."
+        }
+      ]
+    },
+    {
+      "id": "reason-2",
+      "tags": [
+        "reasoning"
+      ],
+      "input": "Explain in one sentence why the sky appears blue.",
+      "expected": "Sunlight scatters off air molecules and shorter blue wavelengths scatter more (Rayleigh scattering).",
+      "actual": "The sky looks blue because air molecules scatter the shorter blue wavelengths of sunlight more than longer ones (Rayleigh scattering).",
+      "latency_ms": 0.15,
+      "mean_score": 0.75,
+      "scores": [
+        {
+          "scorer": "llm_judge",
+          "score": 0.75,
+          "detail": "score 4/5: Mock judge response (offline)."
+        }
+      ]
+    },
+    {
+      "id": "reason-3",
+      "tags": [
+        "reasoning"
+      ],
+      "input": "What is the main benefit of unit tests?",
+      "expected": "They catch regressions early by automatically verifying small pieces of behavior.",
+      "actual": "Unit tests catch regressions early by automatically verifying small, isolated pieces of behavior.",
+      "latency_ms": 0.16,
+      "mean_score": 0.75,
+      "scores": [
+        {
+          "scorer": "llm_judge",
+          "score": 0.75,
+          "detail": "score 4/5: Mock judge response (offline)."
+        }
+      ]
+    }
+  ]
+}
